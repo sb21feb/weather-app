@@ -19,6 +19,7 @@ import RecommendationsCard from "./RecommendationsCard";
 import ScoreCard from "./ScoreCard";
 import { ErrorPanel, LoadingPanel } from "./StatusPanels";
 import WeatherCard from "./WeatherCard";
+import WeatherEffects from "./WeatherEffects";
 import { LogoMark } from "./WeatherIcon";
 
 const CLIENT_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -312,6 +313,14 @@ export default function SkyCredApp() {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+      {view.status === "success" && (
+        <WeatherEffects
+          kind={view.data.weather.current.kind}
+          tempC={view.data.weather.current.tempC}
+          feelsLikeC={view.data.weather.current.feelsLikeC}
+          isDay={view.data.weather.current.isDay}
+        />
+      )}
       {/* ------------------------------------------------------------ Header */}
       <header className="flex items-center justify-between gap-3">
         <a href="/" className="group flex items-center gap-3 rounded-xl" aria-label="SKY CRED home">
